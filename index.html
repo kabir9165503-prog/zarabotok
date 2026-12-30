@@ -3,579 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M18 22h28M18 32h28M18 42h18' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
-  />
   <title>Каталог сервисов заработка</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --text: #161b26;
-      --muted: #5b6578;
-      --border: #e3e8f0;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
       --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --radius: 14px;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      --backdrop: rgba(15, 23, 42, 0.45);
+      --accent-hover: #1d4ed8;
     }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --surface: #1e293b;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #334155;
-        --accent: #3b82f6;
-        --accent-soft: #1e3a5f;
-        --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-        --backdrop: rgba(2, 6, 23, 0.72);
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
-
     .wrap {
-      max-width: 1080px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 28px 18px 40px;
+      padding: 24px 16px 40px;
     }
-
-    header {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .search-box {
-      flex: 1 1 280px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
     }
-
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 12px;
     }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
+    .top { display: flex; align-items: center; gap: 12px; }
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       overflow: hidden;
       flex-shrink: 0;
       font-weight: 700;
-      color: var(--accent);
-      font-size: 20px;
+      color: #fff;
+      font-size: 18px;
     }
-
-    .icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 650;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      flex: 1;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn {
+    .icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .title { font-weight: 600; font-size: 16px; }
+    .cat { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; gap: 8px; }
+    button, a.btn {
       flex: 1;
       text-align: center;
       text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
     }
-
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 18px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
+    .btn-sec { background: #fff; color: var(--text); }
+    .btn-pri { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-pri:hover { background: var(--accent-hover); }
     footer {
-      margin-top: 32px;
+      margin-top: 28px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 12.5px;
-      text-align: center;
+      font-size: 12px;
     }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: var(--backdrop);
+      background: rgba(17, 24, 39, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 50;
+      padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 440px;
       width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     }
-
-    .modal h2 {
-      margin: 0;
-      font-size: 20px;
-    }
-
-    .modal p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .modal-footer {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
+    .modal h2 { margin: 0 0 8px; font-size: 19px; }
+    .modal p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div>
-        <h1>Каталог сервисов заработка</h1>
-        <p class="subtitle">Задания, опросы и пассивный доход с локальными иконками</p>
-      </div>
-      <div class="controls">
-        <div class="search-box">
-          <input id="searchInput" type="search" placeholder="Поиск по названию или категории..." />
-        </div>
-        <div class="filters" id="filters">
-          <button class="filter-btn active" data-filter="all">Все</button>
-          <button class="filter-btn" data-filter="passive">Пассивный доход</button>
-          <button class="filter-btn" data-filter="tasks">Задания</button>
-          <button class="filter-btn" data-filter="surveys">Опросы</button>
-        </div>
-      </div>
-    </header>
-
-    <main class="grid" id="grid"></main>
-
+    <h1>Сервисы заработка</h1>
+    <p class="subtitle">Каталог из 13 площадок. Краткое описание и переход по кнопкам.</p>
+    <div id="grid" class="grid"></div>
     <footer>
-      Ссылки в каталоге могут быть партнёрскими. Правила начислений и выплат определяют сами сервисы.
+      Дисклеймер: каталог носит информационный характер. Условия вывода средств и доступность площадок могут меняться.
     </footer>
   </div>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h2 id="modalTitle"></h2>
-      <p id="modalDesc"></p>
-      <div class="modal-footer">
-        <button class="btn" id="modalCloseBtn" type="button">Закрыть</button>
-        <a class="btn primary" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Перейти</a>
+      <h2 id="mTitle"></h2>
+      <p id="mDesc"></p>
+      <div class="modal-actions">
+        <button id="mClose" class="btn-sec" type="button">Закрыть</button>
+        <a id="mLink" class="btn btn-pri" target="_blank" rel="noopener noreferrer">Открыть</a>
       </div>
     </div>
   </div>
 
   <script>
     const services = [
-      {
-        id: "honeygain",
-        name: "Honeygain",
-        category: "passive",
-        tag: "Пассивный доход",
-        icon: "honeygain.jpg",
-        shortDesc: "Монетизация свободного интернет-трафика в фоновом режиме.",
-        fullDesc: "Honeygain работает на ПК и смартфонах и начисляет баллы за неиспользуемый трафик.",
-        url: "https://join.honeygain.com/KABIR8E828"
-      },
-      {
-        id: "surfearner",
-        name: "SurfEarner",
-        category: "passive",
-        tag: "Расширение и пассивный доход",
-        icon: "surfearner.jpg",
-        shortDesc: "Заработок на показе баннеров в браузере и партнёрской программе.",
-        fullDesc: "SurfEarner предлагает пассивную активность через расширение и многоуровневую реферальную программу.",
-        url: "https://doxod24.net/2364891"
-      },
-      {
-        id: "bytelixir",
-        name: "ByteLixir",
-        category: "passive",
-        tag: "Пассивный трафик",
-        icon: "bytelixir.jpg",
-        shortDesc: "Пассивный заработок на совместном использовании интернет-трафика.",
-        fullDesc: "ByteLixir позволяет монетизировать свободный интернет-трафик в фоновом режиме.",
-        url: "https://bytelixir.com/r/OQOIIYHCGMYP"
-      },
-      {
-        id: "earnapp",
-        name: "EarnApp",
-        category: "passive",
-        tag: "Пассивный трафик",
-        icon: "earnapp.jpg",
-        shortDesc: "Пассивная монетизация свободного интернет-трафика на поддерживаемых устройствах.",
-        fullDesc: "EarnApp работает в фоне и начисляет вознаграждение за неиспользуемый интернет-трафик.",
-        url: "https://earnapp.com/i/RMyVuadE"
-      },
-      {
-        id: "firefaucet",
-        name: "FireFaucet",
-        category: "tasks",
-        tag: "Автокран и задания",
-        icon: "firefaucet.jpg",
-        shortDesc: "Ежедневные бонусы, короткие ссылки и выполнение заданий.",
-        fullDesc: "Платформа с автовыплатами, уровнями активности и партнёрской программой.",
-        url: "https://firefaucet.win/ref/1616070"
-      },
-      {
-        id: "vktarget",
-        name: "VKTarget",
-        category: "tasks",
-        tag: "Соцсети и задания",
-        icon: "vktarget.jpg",
-        shortDesc: "Простые задания в социальных сетях с быстрой проверкой.",
-        fullDesc: "Биржа микрозаданий с привязкой аккаунтов социальных сетей.",
-        url: "https://vktarget.ru/?ref=11729699"
-      },
-      {
-        id: "socpublic",
-        name: "Socpublic",
-        category: "tasks",
-        tag: "Букс и задания",
-        icon: "socpublic.jpg",
-        shortDesc: "Задания, серфинг, посещения и реферальная система.",
-        fullDesc: "Многоформатная площадка для мелких заданий и активности.",
-        url: "https://socpublic.com/?i=9854267"
-      },
-      {
-        id: "taskpay",
-        name: "TaskPay",
-        category: "tasks",
-        tag: "Задания",
-        icon: "taskpay.jpg",
-        shortDesc: "Каталог заданий с оплатой за подтверждённые действия.",
-        fullDesc: "Сервис микрозаданий с фильтрацией по сложности и оплате.",
-        url: "https://taskpay.ru/?ref=4435660"
-      },
-      {
-        id: "vkserfing",
-        name: "VKSerfing",
-        category: "tasks",
-        tag: "Соцсети",
-        icon: "vkserfing.jpg",
-        shortDesc: "Задания в соцсетях с выводом на популярные кошельки.",
-        fullDesc: "Платформа для выполнения простых активностей в социальных сетях.",
-        url: "https://vkserfing.ru/?ref=551416684"
-      },
-      {
-        id: "anketka",
-        name: "Anketka.ru",
-        category: "surveys",
-        tag: "Опросы",
-        icon: "anketka.jpg",
-        shortDesc: "Платные онлайн-опросы от исследовательских компаний.",
-        fullDesc: "Сервис участия в опросах с накоплением баланса и выводом средств.",
-        url: "https://www.anketka.ru/?ref=17251476"
-      },
-      {
-        id: "expertnoemnenie",
-        name: "Экспертное мнение",
-        category: "surveys",
-        tag: "Опросы",
-        icon: "expertnoemnenie.jpg",
-        shortDesc: "Платные онлайн-опросы с выводом заработанных средств.",
-        fullDesc: "Панель опросов Экспертное мнение: участие в исследованиях за вознаграждение.",
-        url: "https://panel.expertnoemnenie.ru/?ref=295zd875zzt0bp1gtzk86h0ves"
-      },
-      {
-        id: "moemnenie",
-        name: "Моё мнение",
-        category: "surveys",
-        tag: "Опросы",
-        icon: "moemnenie.jpg",
-        shortDesc: "Онлайн-опросы с начислением баллов за участие в исследованиях.",
-        fullDesc: "Панель опросов Моё мнение: прохождение анкет и получение бонусов.",
-        url: "https://www.moemnenie.ru/f/17251476"
-      },
-      {
-        id: "opros24",
-        name: "Опрос-24",
-        category: "surveys",
-        tag: "Опросы",
-        icon: "opros24.jpg",
-        shortDesc: "Онлайн-опросы с начислением вознаграждения.",
-        fullDesc: "Сервис платных опросов Опрос-24: участие в исследованиях.",
-        url: "https://opros-24.ru/5sehhZ"
-      }
+      { name: "Honeygain", cat: "Трафик", color: "#f59e0b", file: "honeygain.jpg", url: "https://www.honeygain.com/", desc: "Пассивный доход за счёт совместного использования интернет-трафика." },
+      { name: "SurfEarner", cat: "Расширение / Задания", color: "#0ea5e9", file: "surfearner.jpg", url: "https://surfearner.com/", desc: "Рекламная платформа с показом баннеров и выполнением заданий." },
+      { name: "ByteLixir", cat: "Трафик", color: "#10b981", file: "bytelixir.jpg", url: "https://bytelixir.com/", desc: "Монетизация неиспользуемого интернет-соединения." },
+      { name: "EarnApp", cat: "Трафик", color: "#6366f1", file: "earnapp.jpg", url: "https://earnapp.com/", desc: "Сервис совместного использования трафика с выплатами." },
+      { name: "FireFaucet", cat: "Кран / Задания", color: "#ef4444", file: "firefaucet.jpg", url: "https://firefaucet.win/", desc: "Авто-кран и микрозадачи с начислением баллов." },
+      { name: "VKTarget", cat: "Соцсети", color: "#2563eb", file: "vktarget.jpg", url: "https://vktarget.ru/", desc: "Задания в социальных сетях за оплату." },
+      { name: "Socpublic", cat: "Букс / Задания", color: "#14b8a6", file: "socpublic.jpg", url: "https://socpublic.com/", desc: "Платформа микрозадач, кликов и опросов." },
+      { name: "TaskPay", cat: "Задания", color: "#8b5cf6", file: "taskpay.jpg", url: "https://taskpay.ru/", desc: "Биржа простых онлайн-заданий и отзывов." },
+      { name: "VKSerfing", cat: "Соцсети", color: "#0284c7", file: "vkserfing.jpg", url: "https://vkserfing.ru/", desc: "Активности в соцсетях с оплатой за действия." },
+      { name: "Anketka.ru", cat: "Опросы", color: "#ec4899", file: "anketka.jpg", url: "https://www.anketka.ru/", desc: "Панель платных онлайн-опросов." },
+      { name: "Экспертное мнение", cat: "Опросы", color: "#059669", file: "expertnoemnenie.jpg", url: "https://www.expertnoemnenie.ru/", desc: "Исследовательский проект с платными анкетами." },
+      { name: "Моё мнение", cat: "Опросы", color: "#d97706", file: "moemnenie.jpg", url: "https://www.moemnenie.ru/", desc: "Сервис опросов с начислением бонусов." },
+      { name: "Опрос-24", cat: "Опросы", color: "#4f46e5", file: "opros24.jpg", url: "https://opros24.ru/", desc: "Онлайн-опросы за вознаграждение." }
     ];
 
     const grid = document.getElementById("grid");
-    const searchInput = document.getElementById("searchInput");
-    const filterButtons = [...document.querySelectorAll(".filter-btn")];
+    const modal = document.getElementById("modal");
+    const mTitle = document.getElementById("mTitle");
+    const mDesc = document.getElementById("mDesc");
+    const mLink = document.getElementById("mLink");
+    const mClose = document.getElementById("mClose");
 
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalCloseBtn = document.getElementById("modalCloseBtn");
-    const modalLink = document.getElementById("modalLink");
-
-    let activeFilter = "all";
-
-    function openModal(service) {
-      modalTitle.textContent = service.name;
-      modalDesc.textContent = service.fullDesc;
-      modalLink.href = service.url;
-      modalBackdrop.classList.add("open");
+    function makeBadgeSvg(letter, color) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="${color}"/><text x="48" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#ffffff">${letter}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-    }
+    services.forEach((s) => {
+      const card = document.createElement("article");
+      card.className = "card";
 
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = services.filter((item) => {
-        const matchesFilter = activeFilter === "all" || item.category === activeFilter;
-        const matchesQuery =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.tag.toLowerCase().includes(q) ||
-          item.shortDesc.toLowerCase().includes(q);
-        return matchesFilter && matchesQuery;
+      const top = document.createElement("div");
+      top.className = "top";
+
+      const box = document.createElement("div");
+      box.className = "icon-box";
+      box.style.background = s.color;
+
+      const letter = s.name.trim()[0].toUpperCase();
+      const img = document.createElement("img");
+      img.src = `./${s.file}`;
+      img.alt = s.name;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = makeBadgeSvg(letter, s.color);
+      };
+      box.appendChild(img);
+
+      const meta = document.createElement("div");
+      meta.innerHTML = `<div class="title">${s.name}</div><div class="cat">${s.cat}</div>`;
+      top.append(box, meta);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const detailsBtn = document.createElement("button");
+      detailsBtn.type = "button";
+      detailsBtn.className = "btn-sec";
+      detailsBtn.textContent = "Подробнее";
+      detailsBtn.addEventListener("click", () => {
+        mTitle.textContent = s.name;
+        mDesc.textContent = s.desc;
+        mLink.href = s.url;
+        modal.classList.add("open");
       });
 
-      grid.innerHTML = "";
+      const openLink = document.createElement("a");
+      openLink.className = "btn btn-pri";
+      openLink.href = s.url;
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+      openLink.textContent = "Открыть";
 
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty">Ничего не найдено. Попробуй другой запрос или фильтр.</div>';
-        return;
-      }
-
-      filtered.forEach((service) => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const top = document.createElement("div");
-        top.className = "card-top";
-
-        const iconWrap = document.createElement("div");
-        iconWrap.className = "icon-wrap";
-
-        const img = document.createElement("img");
-        img.src = service.icon;
-        img.alt = service.name;
-        img.title = service.name;
-        img.addEventListener("error", () => {
-          img.remove();
-          iconWrap.textContent = service.name.charAt(0).toUpperCase();
-        });
-        iconWrap.appendChild(img);
-
-        const titleWrap = document.createElement("div");
-        const h2 = document.createElement("h2");
-        h2.className = "card-title";
-        h2.textContent = service.name;
-
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = service.tag;
-
-        titleWrap.append(h2, tag);
-        top.append(iconWrap, titleWrap);
-
-        const desc = document.createElement("p");
-        desc.className = "desc";
-        desc.textContent = service.shortDesc;
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        const detailsBtn = document.createElement("button");
-        detailsBtn.type = "button";
-        detailsBtn.className = "btn";
-        detailsBtn.textContent = "Подробнее";
-        detailsBtn.addEventListener("click", () => openModal(service));
-
-        const goLink = document.createElement("a");
-        goLink.className = "btn primary";
-        goLink.href = service.url;
-        goLink.target = "_blank";
-        goLink.rel = "noopener noreferrer";
-        goLink.textContent = "Открыть";
-
-        actions.append(detailsBtn, goLink);
-        card.append(top, desc, actions);
-        grid.appendChild(card);
-      });
-    }
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-        render();
-      });
+      actions.append(detailsBtn, openLink);
+      card.append(top, actions);
+      grid.appendChild(card);
     });
 
-    searchInput.addEventListener("input", render);
-
-    modalCloseBtn.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeModal();
+    mClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
     });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
-
-    render();
   </script>
 </body>
 </html>
